@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
@@ -24,8 +25,9 @@ class CheckoutController extends Controller
         $freeShippingThreshold = 500000;
         $shippingFee = ($subtotal >= $freeShippingThreshold) ? 0 : 25000;
         $grandTotal = $subtotal + $shippingFee;
+        $user = Auth::user();
 
-        return view('pages.checkout', compact('cart', 'subtotal', 'shippingFee', 'grandTotal'));
+        return view('pages.checkout', compact('cart', 'subtotal', 'shippingFee', 'grandTotal', 'user'));
     }
 
     public function store(Request $request)
@@ -58,8 +60,10 @@ class CheckoutController extends Controller
         // Generate unique order number: ZEEN-YYYYMMDD-XXXX
         $orderNumber = 'ZEEN-' . date('Ymd') . '-' . strtoupper(Str::random(5));
 
-        // Create order
+        // Create order (linked to account if logged in)
+        $user = Auth::user();
         $order = Order::create([
+            'user_id' => $user?->id,
             'order_number' => $orderNumber,
             'customer_name' => $request->customer_name,
             'customer_email' => $request->customer_email,
@@ -90,6 +94,17 @@ class CheckoutController extends Controller
                 'quantity' => $item['quantity'],
                 'subtotal' => $item['price'] * $item['quantity'],
                 'image' => $item['image'] ?? null,
+            ]);
+        }
+
+        // Optionally save shipping address to customer profile
+        if ($user && $request->boolean('save_address')) {
+            $user->update([
+                'phone' => $request->customer_phone,
+                'address' => $request->customer_address,
+                'city' => $request->customer_city,
+                'province' => $request->customer_province ?? 'DKI Jakarta',
+                'postal_code' => $request->customer_postal_code,
             ]);
         }
 

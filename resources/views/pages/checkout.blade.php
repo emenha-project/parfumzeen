@@ -22,6 +22,27 @@
 
     <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form">
         @csrf
+        @guest
+            <div class="mb-6 border border-neutral-200 bg-neutral-50 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                <div class="text-neutral-600">
+                    <i class="fa-regular fa-user mr-1.5 text-black"></i>
+                    Sudah punya akun <strong class="text-black">ZEEN PRIVÉ</strong>? Masuk agar alamat otomatis terisi & pesanan tersimpan di riwayat akun.
+                </div>
+                <div class="flex items-center space-x-3 shrink-0">
+                    <a href="{{ route('customer.login') }}" class="font-bold uppercase tracking-wider text-black underline underline-offset-4 hover:opacity-70">Masuk</a>
+                    <span class="text-neutral-300">|</span>
+                    <a href="{{ route('customer.register') }}" class="font-bold uppercase tracking-wider text-black underline underline-offset-4 hover:opacity-70">Daftar</a>
+                </div>
+            </div>
+        @else
+            <div class="mb-6 border border-emerald-200 bg-emerald-50/70 px-5 py-3 flex items-center justify-between gap-2 text-xs text-emerald-900">
+                <div>
+                    <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>
+                    Checkout sebagai <strong>{{ $user->name }}</strong> ({{ $user->email }}). Pesanan otomatis tersimpan di akun Anda.
+                </div>
+                <a href="{{ route('account.dashboard') }}" class="text-[11px] font-bold uppercase tracking-wider underline shrink-0">Akun Saya</a>
+            </div>
+        @endguest
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <!-- Left Form (7 Cols) -->
             <div class="lg:col-span-7 space-y-8">
@@ -35,20 +56,20 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Nama Lengkap *</label>
-                            <input type="text" name="customer_name" required value="{{ old('customer_name') }}"
+                            <input type="text" name="customer_name" required value="{{ old('customer_name', $user?->name) }}"
                                    placeholder="Contoh: Amanda Putri"
                                    class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Nomor WhatsApp / HP *</label>
-                            <input type="tel" name="customer_phone" required value="{{ old('customer_phone') }}"
+                            <input type="tel" name="customer_phone" required value="{{ old('customer_phone', $user?->phone) }}"
                                    placeholder="081234567890"
                                    class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                             <span class="text-[10px] text-neutral-400">Konfirmasi resi akan dikirim via WhatsApp</span>
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Email Aktif *</label>
-                            <input type="email" name="customer_email" required value="{{ old('customer_email') }}"
+                            <input type="email" name="customer_email" required value="{{ old('customer_email', $user?->email) }}"
                                    placeholder="nama@email.com"
                                    class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                         </div>
@@ -67,28 +88,34 @@
                             <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Alamat Lengkap & Patokan Rumah *</label>
                             <textarea name="customer_address" required rows="2"
                                       placeholder="Jl. Senopati No. 88, RT 01 / RW 02, Kebayoran Baru"
-                                      class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">{{ old('customer_address') }}</textarea>
+                                      class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">{{ old('customer_address', $user?->address) }}</textarea>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Kota / Kabupaten *</label>
-                                <input type="text" name="customer_city" required value="{{ old('customer_city', 'Jakarta Selatan') }}"
+                                <input type="text" name="customer_city" required value="{{ old('customer_city', $user?->city ?: 'Jakarta Selatan') }}"
                                        placeholder="Jakarta Selatan"
                                        class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Provinsi</label>
-                                <input type="text" name="customer_province" value="{{ old('customer_province', 'DKI Jakarta') }}"
+                                <input type="text" name="customer_province" value="{{ old('customer_province', $user?->province ?: 'DKI Jakarta') }}"
                                        placeholder="DKI Jakarta"
                                        class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Kode Pos</label>
-                                <input type="text" name="customer_postal_code" value="{{ old('customer_postal_code', '12190') }}"
+                                <input type="text" name="customer_postal_code" value="{{ old('customer_postal_code', $user?->postal_code ?: '12190') }}"
                                        placeholder="12190"
                                        class="w-full bg-neutral-50 border border-neutral-300 text-xs px-4 py-3 focus:outline-none focus:border-black focus:bg-white">
                             </div>
                         </div>
+                        @auth
+                            <label class="flex items-center space-x-2 text-xs text-neutral-600 cursor-pointer pt-1">
+                                <input type="checkbox" name="save_address" value="1" checked class="rounded border-neutral-300 text-black focus:ring-black">
+                                <span>Simpan alamat ini sebagai alamat utama di akun saya</span>
+                            </label>
+                        @endauth
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-black mb-1">Catatan Tambahan untuk Kurir (Opsional)</label>
                             <input type="text" name="customer_notes" value="{{ old('customer_notes') }}"

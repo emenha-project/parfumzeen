@@ -23,6 +23,21 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 0b. Demo Customer Account
+        User::updateOrCreate(
+            ['email' => 'customer@zeenparfum.com'],
+            [
+                'name' => 'Amanda Putri',
+                'password' => Hash::make('customer123'),
+                'role' => 'customer',
+                'phone' => '081234567890',
+                'address' => 'Jl. Senopati No. 88, RT 01 / RW 02, Kebayoran Baru',
+                'city' => 'Jakarta Selatan',
+                'province' => 'DKI Jakarta',
+                'postal_code' => '12190',
+            ]
+        );
+
         // 1. Categories
         $catExtrait = Category::updateOrCreate(['slug' => 'extrait-de-parfum'], [
             'name' => 'Extrait de Parfum',

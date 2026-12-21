@@ -131,7 +131,7 @@
                 </div>
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-medium text-gray-900 truncate">{{ $item->product_name }}</p>
-                    <p class="text-xs text-gray-500">{{ $item->product_size }} × {{ $item->quantity }}</p>
+                    <p class="text-xs text-gray-500">{{ $item->size }} × {{ $item->quantity }}</p>
                 </div>
                 <p class="text-sm font-semibold text-gray-900 whitespace-nowrap">
                     Rp {{ number_format($item->subtotal, 0, ',', '.') }}

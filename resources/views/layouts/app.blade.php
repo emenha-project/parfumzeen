@@ -116,6 +116,7 @@
                 </div>
                 <div class="flex items-center space-x-6">
                     <span class="flex items-center text-emerald-700"><i class="fa-solid fa-circle-check mr-1 text-[10px]"></i> Garansi Keaslian 100%</span>
+                    <a href="{{ route('tracking.index') }}" class="hover:text-black transition"><i class="fa-solid fa-truck-fast mr-1"></i> Lacak Pesanan</a>
                     <a href="{{ route('contact') }}" class="hover:text-black transition"><i class="fa-solid fa-headset mr-1"></i> Bantuan & Konsultasi</a>
                 </div>
             </div>
@@ -163,6 +164,23 @@
                     <i class="fa-regular fa-gem mr-1.5 text-sm text-luxury-gold"></i>
                     <span>ZEEN PRIVÉ</span>
                 </a>
+
+                <!-- Customer Account / Auth Link -->
+                @auth
+                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('account.dashboard') }}"
+                       class="flex items-center text-xs font-semibold tracking-wider hover:opacity-75 transition"
+                       title="Akun Saya">
+                        <i class="fa-solid fa-circle-user mr-1.5 text-base text-black"></i>
+                        <span class="hidden sm:inline">{{ Str::before(auth()->user()->name, ' ') }}</span>
+                    </a>
+                @else
+                    <a href="{{ route('customer.login') }}"
+                       class="flex items-center text-xs font-semibold tracking-wider hover:opacity-75 transition"
+                       title="Masuk / Daftar">
+                        <i class="fa-regular fa-user mr-1.5 text-base text-black"></i>
+                        <span class="hidden sm:inline">MASUK</span>
+                    </a>
+                @endauth
 
                 <!-- Shopping Bag Drawer Trigger -->
                 @php
@@ -234,6 +252,15 @@
                 <a href="{{ route('products.index', ['category' => 'eau-de-parfum']) }}" class="block py-2 border-b border-neutral-100">Eau de Parfum</a>
                 <a href="{{ route('products.index', ['category' => 'discovery-sets']) }}" class="block py-2 border-b border-neutral-100">Discovery Sets</a>
                 <a href="{{ route('products.index', ['category' => 'unisex']) }}" class="block py-2 border-b border-neutral-100">Unisex Collection</a>
+                <a href="{{ route('tracking.index') }}" class="block py-2 border-b border-neutral-100">Lacak Pesanan</a>
+                @auth
+                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('account.dashboard') }}" class="block py-2 border-b border-neutral-100 text-luxury-bronze">
+                        {{ auth()->user()->isAdmin() ? 'Panel Admin' : 'Akun Saya (' . Str::before(auth()->user()->name, ' ') . ')' }}
+                    </a>
+                @else
+                    <a href="{{ route('customer.login') }}" class="block py-2 border-b border-neutral-100">Masuk Akun</a>
+                    <a href="{{ route('customer.register') }}" class="block py-2 border-b border-neutral-100">Daftar ZEEN PRIVÉ</a>
+                @endauth
                 <a href="{{ route('atelier') }}" class="block py-2 border-b border-neutral-100">Tentang Atelier ZEEN</a>
                 <a href="{{ route('contact') }}" class="block py-2">Kontak & Butik</a>
             </div>

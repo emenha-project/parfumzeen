@@ -291,16 +291,28 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                    <a href="{{ auth()->check() && (int) $order->user_id === (int) auth()->id() ? route('account.orders.show', $order->order_number) : route('tracking.show', $order->order_number) }}"
+                       class="bg-black text-white text-xs font-bold uppercase tracking-widest px-7 py-3.5 hover:bg-neutral-800 transition flex items-center space-x-2">
+                        <i class="fa-solid fa-truck-fast text-xs"></i>
+                        <span>LACAK PAKET</span>
+                    </a>
                     <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank"
-                       class="bg-black text-white text-xs font-bold uppercase tracking-widest px-8 py-3.5 hover:bg-neutral-800 transition flex items-center space-x-2">
+                       class="bg-white border border-black text-black text-xs font-bold uppercase tracking-widest px-7 py-3.5 hover:bg-neutral-100 transition flex items-center space-x-2">
                         <i class="fa-solid fa-receipt text-xs"></i>
-                        <span>CETAK / LIHAT INVOICE</span>
+                        <span>LIHAT INVOICE</span>
                     </a>
-                    <a href="{{ route('products.index') }}"
-                       class="bg-white border border-neutral-300 text-black text-xs font-bold uppercase tracking-widest px-8 py-3.5 hover:bg-neutral-100 transition">
-                        KEMBALI KE BUTIK
-                    </a>
+                    @auth
+                        <a href="{{ route('account.orders.index') }}"
+                           class="bg-white border border-neutral-300 text-black text-xs font-bold uppercase tracking-widest px-7 py-3.5 hover:bg-neutral-100 transition">
+                            RIWAYAT PESANAN
+                        </a>
+                    @else
+                        <a href="{{ route('products.index') }}"
+                           class="bg-white border border-neutral-300 text-black text-xs font-bold uppercase tracking-widest px-7 py-3.5 hover:bg-neutral-100 transition">
+                            KEMBALI KE BUTIK
+                        </a>
+                    @endauth
                 </div>
             </div>
         @endif

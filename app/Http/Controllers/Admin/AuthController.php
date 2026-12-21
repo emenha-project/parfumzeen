@@ -10,7 +10,7 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        if (Auth::check()) {
+        if (Auth::check() && Auth::user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
         return view('admin.auth.login');
@@ -25,6 +25,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            if (!Auth::user()->isAdmin()) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun ini bukan akun administrator. Silakan masuk lewat halaman akun pelanggan.',
+                ])->onlyInput('email');
+            }
             return redirect()->intended(route('admin.dashboard'));
         }
 

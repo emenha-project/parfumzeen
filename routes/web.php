@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\Customer\AccountController;
+use App\Http\Controllers\Customer\AuthController as CustomerAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
@@ -22,7 +24,7 @@ Route::post('/bag/update', [CartController::class, 'update'])->name('cart.update
 Route::post('/bag/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::get('/bag/mini', [CartController::class, 'getMiniCart'])->name('cart.mini');
 
-// Checkout Flow
+// Checkout Flow (Guest & Customer)
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
@@ -32,9 +34,29 @@ Route::post('/payment/{order_number}/simulate', [PaymentController::class, 'simu
 Route::post('/payment/{order_number}/proof', [PaymentController::class, 'uploadProof'])->name('payment.proof');
 Route::get('/order/{order_number}/invoice', [PaymentController::class, 'invoice'])->name('order.invoice');
 
-// ===== ORDER TRACKING (seperti Shopee) =====
+// ===== ORDER TRACKING (Public / Guest) =====
 Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
 Route::get('/tracking/{order_number}', [TrackingController::class, 'show'])->name('tracking.show');
+
+// ===== CUSTOMER AUTHENTICATION =====
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('customer.login');
+    Route::post('/login', [CustomerAuthController::class, 'login'])->name('customer.login.submit');
+    Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('customer.register');
+    Route::post('/register', [CustomerAuthController::class, 'register'])->name('customer.register.submit');
+});
+Route::post('/logout', [CustomerAuthController::class, 'logout'])->middleware('auth')->name('customer.logout');
+
+// ===== CUSTOMER ACCOUNT AREA =====
+Route::middleware('auth')->prefix('account')->name('account.')->group(function () {
+    Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
+    Route::get('/orders', [AccountController::class, 'orders'])->name('orders.index');
+    Route::get('/orders/{order_number}', [AccountController::class, 'showOrder'])->name('orders.show');
+    Route::post('/orders/{order_number}/review', [AccountController::class, 'storeReview'])->name('orders.review');
+    Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
+    Route::put('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
+    Route::put('/password', [AccountController::class, 'updatePassword'])->name('password.update');
+});
 
 // Editorial / Brand Pages
 Route::view('/atelier', 'pages.atelier')->name('atelier');

@@ -75,8 +75,8 @@
                                  class="w-12 h-14 object-cover rounded border border-zinc-800 bg-onyx-900 shrink-0">
                             <div>
                                 <div class="text-zinc-100 text-sm font-medium">{{ $item->product_name }}</div>
-                                <div class="text-zinc-500 text-xs">{{ $item->product_size }} &times; {{ $item->quantity }}</div>
-                                <div class="text-zinc-500 text-xs">@currency{{ number_format($item->unit_price, 0, ',', '.') }}</div>
+                                <div class="text-zinc-500 text-xs">{{ $item->size }} &times; {{ $item->quantity }}</div>
+                                <div class="text-zinc-500 text-xs">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
                             </div>
                         </div>
                         <div class="text-gold-300 font-bold text-sm whitespace-nowrap">
