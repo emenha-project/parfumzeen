@@ -144,8 +144,9 @@
             </h3>
 
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-medium">URL Foto Botol Parfum *</label>
-                <input type="url" name="image" value="{{ old('image', $product->image) }}" required
+                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-medium">URL / Path Foto Botol Parfum *</label>
+                <input type="text" name="image" value="{{ old('image', $product->image) }}" required
+                       placeholder="https://... atau /images/produk/nama-file.png"
                        class="w-full bg-onyx-900 border border-zinc-700/80 rounded-lg px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-gold-400 font-mono">
                 <div class="mt-2 flex items-center gap-3">
                     <img src="{{ $product->image }}" alt="Preview" class="w-12 h-14 object-cover rounded border border-zinc-800 bg-onyx-900">

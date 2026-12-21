@@ -143,10 +143,11 @@
             </h3>
 
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-medium">URL Foto Botol Parfum *</label>
-                <input type="url" name="image" value="{{ old('image', 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80') }}" required
+                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-medium">URL / Path Foto Botol Parfum *</label>
+                <input type="text" name="image" value="{{ old('image', 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80') }}" required
+                       placeholder="https://... atau /images/produk/nama-file.png"
                        class="w-full bg-onyx-900 border border-zinc-700/80 rounded-lg px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-gold-400 font-mono">
-                <p class="text-[11px] text-zinc-500 mt-1">Gunakan tautan gambar resolusi tinggi (Unsplash, Supabase Storage, atau CDN).</p>
+                <p class="text-[11px] text-zinc-500 mt-1">Gunakan tautan gambar (https://...) atau path file lokal (/images/produk/nama-file.png).</p>
             </div>
 
             <div>

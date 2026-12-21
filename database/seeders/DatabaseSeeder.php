@@ -271,9 +271,9 @@ class DatabaseSeeder extends Seeder
             'longevity' => '12–16 Jam',
             'sillage' => 'Segar & Bebas',
             'description' => 'LAFINE Raja Ampat adalah ode kepada keindahan laut Indonesia yang tak tertandingi. Hembusan angin laut segar Papua, koral putih bersih, dan kayu apung menghadirkan petualangan sensorik yang membebaskan jiwa.',
-            'image' => 'https://images.unsplash.com/photo-1612103198005-b238a9e7e626?auto=format&fit=crop&w=1000&q=85',
+            'image' => '/images/produk/lafine-raja-ampat.jpg',
             'gallery' => [
-                'https://images.unsplash.com/photo-1612103198005-b238a9e7e626?auto=format&fit=crop&w=1000&q=85',
+                '/images/produk/lafine-raja-ampat.jpg',
             ],
             'stock' => 30,
             'is_featured' => true,
